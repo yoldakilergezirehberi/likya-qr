@@ -13,7 +13,7 @@ export async function GET() {
       await prisma.admin.create({
         data: {
           username: 'admin',
-          password: hashedPassword,
+          passwordHash: hashedPassword,
         },
       });
       return NextResponse.json({ success: true, message: 'Admin user created successfully (admin / admin123)' });
